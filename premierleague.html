@@ -1,74 +1,57 @@
-</!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
-	<title>About</title>
-
-	<title>Strapped Theme</title>
+	<title>Premier League | Footballrey.com</title>
 	<link rel="stylesheet" href="/bootstrap.css">
-	<link rel="stylesheet" href="/premier.css?v=2">
-	<link rel="stylesheet" href="/fixtures.css?v=2">
+	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="fixtures.css?v=3">
 	<meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
-
-
-
-<div>
-
-
-<break>
-
-
-
-<div id="wg-api-football-standings"
-     data-host="v3.football.api-sports.io"
-     data-league="39"
-     data-team=""
-     data-season="2026"
-     data-key="26c4d56c5c9b4795471cbca950c0e469"
-     data-theme="dark"
-     data-show-errors="false"
-     class="api_football_loader"></div>
-<script
-    type="module"
-    src="https://widgets.api-sports.io/football/1.1.8/widget.js">
-</script>
-
-
-</div>
-</div>         	
-</div>
-</div>
-
-<section id="fx-fixtures" data-league="39" data-season="2026">
-	<h2>Matches</h2>
-	<nav class="fx-tabs" role="tablist">
-		<button type="button" class="fx-tab fx-active" data-tab="upcoming" role="tab" aria-selected="true">Upcoming</button>
-		<button type="button" class="fx-tab" data-tab="results" role="tab" aria-selected="false">Results</button>
-	</nav>
-	<p id="fx-fixtures-status"></p>
-	<section id="fx-fixtures-list"></section>
-	<button type="button" id="fx-fixtures-more" hidden>Show more</button>
-	<p id="fx-fixtures-times">Times shown in your local time zone.</p>
-</section>
-<script src="/fixtures.js?v=3"></script>
-
-
-
-
-
-
-
-
-
-<script
-  src="https://code.jquery.com/jquery-1.12.4.js"
-  integrity="sha256-Qw82+bXyGq6MydymqBxNPYTaUXXq7c8v3CwiYwLLNXU="
-  crossorigin="anonymous"></script> 
-
-</div>
 <body>
+	<div class="jumbotron jumbotron-main">
+		<nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4">
+			<div class="container-fluid">
+				<a class="navbar-brand" href="index.html">Footballrey.com</a>
+				<ul class="navbar-nav me-auto mb-2 mb-md-0 flex-row gap-3">
+					<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+					<li class="nav-item"><a class="nav-link active" href="premierleague.html">Premier League</a></li>
+					<li class="nav-item"><a class="nav-link" href="la-liga.html">La Liga</a></li>
+					<li class="nav-item"><a class="nav-link" href="international.html">International</a></li>
+					<li class="nav-item"><a class="nav-link" href="champions-league.html">Champions League</a></li>
+				</ul>
+			</div>
+		</nav>
+		<div class="container">
+			<h1>Premier League</h1>
+			<div id="wg-api-football-standings"
+			     data-host="v3.football.api-sports.io"
+			     data-league="39"
+			     data-team=""
+			     data-season="2026"
+			     data-key="26c4d56c5c9b4795471cbca950c0e469"
+			     data-theme="dark"
+			     data-show-errors="false"
+			     class="api_football_loader"></div>
+			<script
+			    type="module"
+			    src="https://widgets.api-sports.io/football/1.1.8/widget.js">
+			</script>
 
+			<section id="fx-fixtures" data-league="39" data-season="2026" data-match-page="match.html">
+				<h2>Matches</h2>
+				<nav class="fx-tabs" role="tablist">
+					<button type="button" class="fx-tab fx-active" data-tab="upcoming" role="tab" aria-selected="true">Upcoming</button>
+					<button type="button" class="fx-tab" data-tab="results" role="tab" aria-selected="false">Results</button>
+				</nav>
+				<p id="fx-fixtures-status"></p>
+				<section id="fx-fixtures-list"></section>
+				<button type="button" id="fx-fixtures-more" hidden>Show more</button>
+				<p id="fx-fixtures-times">Times shown in your local time zone.</p>
+			</section>
+		</div>
+	</div>
+	<script src="fixtures.js?v=5"></script>
 </body>
 </html>
