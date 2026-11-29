@@ -6,3 +6,5 @@ CNAME
 .git
 .github
 node_modules
+src
+test
