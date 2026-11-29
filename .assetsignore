@@ -1,0 +1,8 @@
+# Repo files that should not be served as public site assets
+wrangler.jsonc
+.assetsignore
+README.md
+CNAME
+.git
+.github
+node_modules
