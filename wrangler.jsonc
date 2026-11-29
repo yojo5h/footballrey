@@ -1,8 +1,14 @@
 {
-  // Static-assets-only Worker: serves the HTML/CSS/JS in this repo as-is.
+  // The site's static files, plus a small Worker that serves /api/* (see src/worker.js).
+  // The API-Football key is NOT stored here: set it as the secret API_FOOTBALL_KEY
+  // in the Cloudflare dashboard (Worker > Settings > Variables and Secrets).
   "name": "footballrey",
+  "main": "src/worker.js",
   "compatibility_date": "2026-11-28",
   "assets": {
-    "directory": "./"
-  }
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
 }
