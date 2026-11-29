@@ -177,3 +177,122 @@
 	background:#7c3aed;
 	color:#fff;
 }
+
+/* League tables (standings.js) */
+#st-standings{
+	max-width:760px;
+	margin:0 auto;
+	text-align:center;
+}
+
+.st-wrap{
+	overflow-x:auto;
+	margin:0 0 24px;
+}
+
+.st-table{
+	width:100%;
+	border-collapse:collapse;
+	background:#1a1a1a;
+	color:#f5f3ff;
+	font-size:14px;
+}
+
+.st-caption{
+	caption-side:top;
+	padding:10px 12px 6px;
+	text-align:center;
+	color:#f5f3ff;
+	font-weight:600;
+}
+
+.st-caption .st-sub{
+	display:block;
+	font-size:12px;
+	font-weight:400;
+	color:#a1a1aa;
+}
+
+.st-table th{
+	padding:6px 8px;
+	font-size:12px;
+	font-weight:600;
+	color:#c4b5fd;
+	border-bottom:1px solid #2a2a2a;
+	white-space:nowrap;
+}
+
+.st-table td{
+	padding:6px 8px;
+	border-bottom:1px solid #242424;
+	white-space:nowrap;
+}
+
+.st-table th:not(.st-teamcol),
+.st-table td:not(.st-team){
+	text-align:center;
+}
+
+.st-table th.st-teamcol,
+.st-table td.st-team{
+	text-align:left;
+}
+
+.st-table td.st-team{
+	width:100%;
+}
+
+.st-table tbody tr:hover{
+	background:#242424;
+}
+
+.st-rank{
+	border-left:3px solid transparent;
+	color:#a1a1aa;
+}
+
+.st-rank.st-top{ border-left-color:#3b82f6; }
+.st-rank.st-mid{ border-left-color:#f59e0b; }
+.st-rank.st-rel{ border-left-color:#ef4444; }
+
+.st-logocell{
+	width:28px;
+	padding-right:0;
+}
+
+.st-logo{
+	width:20px;
+	height:20px;
+	object-fit:contain;
+	vertical-align:middle;
+}
+
+.st-pts{
+	font-weight:700;
+}
+
+.st-form{
+	white-space:nowrap;
+}
+
+.st-f{
+	display:inline-block;
+	width:18px;
+	height:18px;
+	line-height:18px;
+	margin:0 1px;
+	border-radius:3px;
+	font-size:11px;
+	font-weight:700;
+	color:#111;
+	text-align:center;
+}
+
+.st-f-w{ background:#34d399; }
+.st-f-d{ background:#fbbf24; }
+.st-f-l{ background:#f87171; }
+
+.st-status{
+	margin:16px 0 24px;
+	color:#a1a1aa;
+}

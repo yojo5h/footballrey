@@ -1,6 +1,6 @@
 /* Match report page: scoreboard, recap, formations, team statistics and player ratings for one fixture.
    Open as match.html?id=<API-Sports fixture id>.
-   Data: API-Sports GET /fixtures?id=... (events, lineups, statistics and players come back in that one response).
+   Data: /api/fixtures?id=... on this site, a proxy Worker for API-Sports (events, lineups, statistics and players come back in that one response).
    Finished matches are cached for 24 hours in localStorage, live matches for one minute. */
 (function () {
   'use strict';
@@ -8,7 +8,6 @@
   var root = document.getElementById('mr-root');
   if (!root) return;
 
-  var KEY = '26c4d56c5c9b4795471cbca950c0e469';
   var DAY_MS = 24 * 60 * 60 * 1000;
   var LIVE_REFRESH_MS = 60 * 1000;
 
@@ -101,9 +100,7 @@
       } catch (e) { /* storage unavailable: just fetch */ }
     }
 
-    return fetch('https://v3.football.api-sports.io/fixtures?id=' + encodeURIComponent(matchId), {
-      headers: { 'x-apisports-key': KEY }
-    })
+    return fetch('/api/fixtures?id=' + encodeURIComponent(matchId))
       .then(function (r) { return r.json(); })
       .then(function (json) {
         var errs = json.errors;
