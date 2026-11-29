@@ -1,12 +1,11 @@
 /* Results + upcoming fixtures for one league, rendered under a standings table.
    Configure with data-league and data-season on #fx-fixtures.
-   Data: API-Sports /fixtures (one request for the whole season, cached 10 minutes). */
+   Data: /api/fixtures on this site (a proxy Worker that adds the API-Sports key server-side; one request for the whole season, cached 10 minutes). */
 (function () {
   var root = document.getElementById('fx-fixtures');
   if (!root) return;
   var LEAGUE = root.getAttribute('data-league');
   var SEASON = root.getAttribute('data-season');
-  var KEY = '26c4d56c5c9b4795471cbca950c0e469';
   var CACHE_KEY = 'fx-fixtures-' + LEAGUE + '-' + SEASON;
   var SHOW_ROUND = root.getAttribute('data-show-round') === 'true';
   // Optional: set data-match-page="match.html" to link every match row to its match page.
@@ -39,9 +38,7 @@
       if (cached && Date.now() - cached.t < CACHE_MS) return Promise.resolve(cached.data);
     } catch (e) { /* storage unavailable: just fetch */ }
 
-    return fetch('https://v3.football.api-sports.io/fixtures?league=' + LEAGUE + '&season=' + SEASON, {
-      headers: { 'x-apisports-key': KEY }
-    })
+    return fetch('/api/fixtures?league=' + encodeURIComponent(LEAGUE) + '&season=' + encodeURIComponent(SEASON))
       .then(function (r) { return r.json(); })
       .then(function (json) {
         var errs = json.errors;

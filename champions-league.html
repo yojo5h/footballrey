@@ -4,7 +4,7 @@
 	<title>Champions League | Footballrey.com</title>
 	<link rel="stylesheet" href="/bootstrap.css">
 	<link rel="stylesheet" href="style.css">
-	<link rel="stylesheet" href="fixtures.css?v=2">
+	<link rel="stylesheet" href="fixtures.css?v=4">
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,19 +25,7 @@
 		</nav>
 		<div class="container">
 			<h1>Champions League</h1>
-			<div id="wg-api-football-standings"
-			     data-host="v3.football.api-sports.io"
-			     data-league="2"
-			     data-team=""
-			     data-season="2026"
-			     data-key="26c4d56c5c9b4795471cbca950c0e469"
-			     data-theme="dark"
-			     data-show-errors="false"
-			     class="api_football_loader"></div>
-			<script
-			    type="module"
-			    src="https://widgets.api-sports.io/football/1.1.8/widget.js">
-			</script>
+			<section id="st-standings" data-league="2" data-season="2026"></section>
 
 			<section id="fx-fixtures" data-league="2" data-season="2026" data-show-round="true">
 				<h2>Matches</h2>
@@ -52,6 +40,7 @@
 			</section>
 		</div>
 	</div>
-	<script src="fixtures.js?v=3"></script>
+	<script src="standings.js?v=1"></script>
+	<script src="fixtures.js?v=6"></script>
 </body>
 </html>
